@@ -1,0 +1,26 @@
+<svg width="200" height="50" viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e94560;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- ArtBid Text as paths -->
+  <path d="M20 35 L20 15 L35 15 L35 20 L25 20 L25 25 L35 25 L35 35 L30 35 L30 25 L25 25 L25 35 Z" fill="url(#logoGradient)" />
+  
+  <path d="M45 35 L45 15 L50 15 L55 25 L60 15 L65 15 L65 35 L60 35 L60 25 L55 35 L50 35 L50 25 L45 25 Z" fill="url(#logoGradient)" />
+  
+  <path d="M75 35 L75 15 L85 15 Q90 15 92.5 17.5 Q95 20 95 25 Q95 30 92.5 32.5 Q90 35 85 35 L75 35 Z M85 30 Q87 30 88 29 Q89 28 89 25 Q89 22 88 21 Q87 20 85 20 L80 20 L80 30 L85 30 Z" fill="url(#logoGradient)" />
+  
+  <path d="M105 35 L105 15 L110 15 L115 25 L120 15 L125 15 L125 35 L120 35 L120 25 L115 35 L110 35 L110 25 L105 25 Z" fill="url(#logoGradient)" />
+  
+  <!-- Palette icon -->
+  <circle cx="140" cy="25" r="8" fill="none" stroke="url(#logoGradient)" stroke-width="2"/>
+  <circle cx="135" cy="20" r="2" fill="url(#logoGradient)"/>
+  <circle cx="145" cy="20" r="2" fill="url(#logoGradient)"/>
+  <circle cx="140" cy="30" r="2" fill="url(#logoGradient)"/>
+  
+  <!-- Brush stroke -->
+  <path d="M155 20 Q165 15 175 20 Q165 25 155 20" fill="url(#logoGradient)" opacity="0.7"/>
+</svg>

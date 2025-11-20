@@ -1,0 +1,673 @@
+/* User Account Page Styles */
+
+.userAccount {
+  min-height: 100vh;
+  background-color: var(--light-bg);
+  padding-bottom: var(--spacing-4xl);
+}
+
+/* Page Header */
+.pageHeader {
+  background: var(--gradient-accent);
+  padding: var(--spacing-4xl) 0 var(--spacing-3xl);
+  margin-bottom: var(--spacing-4xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.pageHeader::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+  z-index: 1;
+}
+
+.pageTitle {
+  position: relative;
+  z-index: 2;
+  color: var(--white);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  margin: 0;
+}
+
+.container {
+  width: 90%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+/* Profile Section */
+.profileSection {
+  margin-bottom: var(--spacing-4xl);
+}
+
+.profileCard {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-3xl);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-xl);
+  transition: var(--transition-base);
+}
+
+.profileCard:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.profileHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+  flex: 1;
+}
+
+.avatarContainer {
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-round);
+  object-fit: cover;
+  border: 4px solid var(--primary-color);
+  box-shadow: var(--shadow-md);
+}
+
+.profileInfo {
+  flex: 1;
+}
+
+.userName {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--dark-color);
+  margin: 0 0 var(--spacing-sm);
+}
+
+.userEmail {
+  font-size: var(--font-size-large);
+  color: var(--gray);
+  margin: 0 0 var(--spacing-sm);
+}
+
+.memberSince {
+  font-size: var(--font-size-base);
+  color: var(--gray-light);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.memberSince i {
+  color: var(--primary-color);
+}
+
+.editButton {
+  background: var(--gradient-primary);
+  color: var(--white);
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  box-shadow: var(--shadow-primary);
+  transition: var(--transition-base);
+}
+
+.editButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(233, 69, 96, 0.4);
+}
+
+.editButton i {
+  font-size: var(--font-size-large);
+}
+
+/* Section Styles */
+.section {
+  margin-bottom: var(--spacing-4xl);
+}
+
+.sectionTitle {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--dark-color);
+  margin-bottom: var(--spacing-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.sectionTitle i {
+  color: var(--primary-color);
+  font-size: var(--font-size-xl);
+}
+
+/* Active Bids Grid */
+.bidsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--spacing-xl);
+}
+
+.bidCard {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-base);
+}
+
+.bidCard:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.bidImage {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.bidImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-base);
+}
+
+.bidCard:hover .bidImage img {
+  transform: scale(1.1);
+}
+
+.statusBadge {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  backdrop-filter: blur(10px);
+  z-index: 2;
+}
+
+.statusBadge.winning {
+  background: rgba(40, 167, 69, 0.9);
+  color: var(--white);
+}
+
+.statusBadge.outbid {
+  background: rgba(220, 53, 69, 0.9);
+  color: var(--white);
+}
+
+.bidContent {
+  padding: var(--spacing-lg);
+}
+
+.bidTitle {
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-bold);
+  color: var(--dark-color);
+  margin: 0 0 var(--spacing-xs);
+}
+
+.bidArtist {
+  font-size: var(--font-size-base);
+  color: var(--gray);
+  margin: 0 0 var(--spacing-lg);
+}
+
+.bidDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: var(--light-bg);
+  border-radius: var(--radius-sm);
+}
+
+.bidInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.label {
+  font-size: var(--font-size-small);
+  color: var(--gray);
+  font-weight: var(--font-weight-medium);
+}
+
+.amount {
+  font-size: var(--font-size-large);
+  color: var(--dark-color);
+  font-weight: var(--font-weight-bold);
+}
+
+.bidFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.timeLeft {
+  font-size: var(--font-size-small);
+  color: var(--primary-color);
+  font-weight: var(--font-weight-semibold);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.bidButton {
+  background: var(--gradient-primary);
+  color: var(--white);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  transition: var(--transition-base);
+  white-space: nowrap;
+}
+
+.bidButton:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-primary);
+}
+
+/* Purchase History List */
+.purchaseList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.purchaseItem {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  transition: var(--transition-base);
+}
+
+.purchaseItem:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateX(5px);
+}
+
+.purchaseImage {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.purchaseImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.purchaseContent {
+  flex: 1;
+}
+
+.purchaseTitle {
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-bold);
+  color: var(--dark-color);
+  margin: 0 0 var(--spacing-xs);
+}
+
+.purchaseArtist {
+  font-size: var(--font-size-base);
+  color: var(--gray);
+  margin: 0 0 var(--spacing-sm);
+}
+
+.purchaseDate {
+  font-size: var(--font-size-small);
+  color: var(--gray-light);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin: 0;
+}
+
+.purchaseDate i {
+  color: var(--primary-color);
+}
+
+.purchasePrice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-xs);
+}
+
+.priceLabel {
+  font-size: var(--font-size-small);
+  color: var(--gray);
+  font-weight: var(--font-weight-medium);
+}
+
+.priceAmount {
+  font-size: var(--font-size-xl);
+  color: var(--primary-color);
+  font-weight: var(--font-weight-bold);
+}
+
+.viewButton {
+  background: var(--secondary-color);
+  color: var(--white);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  transition: var(--transition-base);
+  white-space: nowrap;
+}
+
+.viewButton:hover {
+  background: var(--secondary-light);
+  transform: translateY(-2px);
+}
+
+/* Saved Artworks Grid */
+.savedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-xl);
+}
+
+.savedCard {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-base);
+}
+
+.savedCard:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.savedImage {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
+
+.savedImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-base);
+}
+
+.savedCard:hover .savedImage img {
+  transform: scale(1.1);
+}
+
+.removeButton {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  width: 35px;
+  height: 35px;
+  background: rgba(220, 53, 69, 0.9);
+  color: var(--white);
+  border-radius: var(--radius-round);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-base);
+  transition: var(--transition-base);
+  z-index: 2;
+  backdrop-filter: blur(10px);
+}
+
+.removeButton:hover {
+  background: var(--danger-color);
+  transform: scale(1.1);
+}
+
+.savedContent {
+  padding: var(--spacing-lg);
+}
+
+.savedTitle {
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-bold);
+  color: var(--dark-color);
+  margin: 0 0 var(--spacing-xs);
+}
+
+.savedArtist {
+  font-size: var(--font-size-base);
+  color: var(--gray);
+  margin: 0 0 var(--spacing-lg);
+}
+
+.savedFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.startingBid {
+  font-size: var(--font-size-small);
+  color: var(--gray);
+  font-weight: var(--font-weight-medium);
+}
+
+.viewAuctionButton {
+  background: var(--gradient-primary);
+  color: var(--white);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  transition: var(--transition-base);
+  white-space: nowrap;
+}
+
+.viewAuctionButton:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-primary);
+}
+
+/* Empty State */
+.emptyState {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-4xl) var(--spacing-xl);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.emptyState i {
+  font-size: 4rem;
+  color: var(--gray-border);
+  margin-bottom: var(--spacing-lg);
+}
+
+.emptyState p {
+  font-size: var(--font-size-large);
+  color: var(--gray);
+  margin-bottom: var(--spacing-xl);
+}
+
+.browseLink {
+  display: inline-block;
+  background: var(--gradient-primary);
+  color: var(--white);
+  padding: var(--spacing-md) var(--spacing-2xl);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  transition: var(--transition-base);
+  box-shadow: var(--shadow-primary);
+}
+
+.browseLink:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(233, 69, 96, 0.4);
+  color: var(--white);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .pageTitle {
+    font-size: var(--font-size-3xl);
+  }
+
+  .bidsGrid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  .savedGrid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .pageHeader {
+    padding: var(--spacing-3xl) 0 var(--spacing-2xl);
+    margin-bottom: var(--spacing-3xl);
+  }
+
+  .pageTitle {
+    font-size: var(--font-size-2xl);
+  }
+
+  .profileCard {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--spacing-xl);
+  }
+
+  .profileHeader {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .editButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .bidsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .purchaseItem {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .purchaseImage {
+    width: 100%;
+    height: 200px;
+  }
+
+  .purchasePrice {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .viewButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .savedGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    width: 95%;
+  }
+
+  .pageTitle {
+    font-size: var(--font-size-xl);
+  }
+
+  .sectionTitle {
+    font-size: var(--font-size-xl);
+  }
+
+  .profileCard {
+    padding: var(--spacing-lg);
+  }
+
+  .bidContent,
+  .savedContent {
+    padding: var(--spacing-md);
+  }
+
+  .purchaseItem {
+    padding: var(--spacing-md);
+  }
+
+  .bidFooter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bidButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .savedFooter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .viewAuctionButton {
+    width: 100%;
+    justify-content: center;
+  }
+}

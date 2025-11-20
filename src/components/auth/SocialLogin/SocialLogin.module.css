@@ -1,0 +1,103 @@
+.socialLoginContainer {
+  margin-bottom: 25px;
+}
+
+.divider {
+  text-align: center;
+  margin: 25px 0;
+  position: relative;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e1e5e9;
+  z-index: 0;
+}
+
+.divider span {
+  background: #fff;
+  padding: 0 15px;
+  color: #666;
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 1;
+}
+
+.socialButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btnSocial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  min-height: 48px;
+  border: 2px solid #e1e5e9;
+  border-radius: 10px;
+  background: #fff;
+  color: #333;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btnSocial:hover,
+.btnSocial:active {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btnSocial i {
+  font-size: 1.1rem;
+}
+
+.btnGoogle:hover {
+  border-color: #4285f4;
+  color: #4285f4;
+}
+
+.btnGoogle:hover i {
+  color: #4285f4;
+}
+
+.btnFacebook:hover {
+  border-color: #1877f2;
+  color: #1877f2;
+}
+
+.btnFacebook:hover i {
+  color: #1877f2;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .socialButtons {
+    gap: 10px;
+  }
+  
+  .btnSocial {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .btnSocial {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+  
+  .btnSocial i {
+    font-size: 1rem;
+  }
+}

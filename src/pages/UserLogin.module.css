@@ -1,0 +1,99 @@
+/* User Login Page Styles */
+.page {
+  min-height: 100vh;
+}
+
+.authContainer {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.authCard {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+  overflow: hidden;
+}
+
+.authCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #e94560, #667eea);
+}
+
+.authHeader {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.authHeader h1 {
+  color: #1a1a2e;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.authHeader p {
+  color: #666;
+  font-size: 1rem;
+}
+
+.authFooter {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #e1e5e9;
+}
+
+.authFooter p {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.authFooter a {
+  color: #e94560;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.authFooter a:hover {
+  color: #d63553;
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .authContainer {
+    padding: 20px 15px;
+  }
+  
+  .authCard {
+    padding: 30px 25px;
+  }
+  
+  .authHeader h1 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .authCard {
+    padding: 25px 20px;
+  }
+  
+  .authHeader h1 {
+    font-size: 1.6rem;
+  }
+}

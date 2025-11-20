@@ -1,0 +1,157 @@
+/* Featured Artists Section */
+.featuredArtists {
+  padding: 80px 5%;
+  background-color: #f8f9fa;
+}
+
+.sectionTitle {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+  color: #1a1a2e;
+  position: relative;
+}
+
+.sectionTitle::after {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 3px;
+  background-color: #e94560;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.artistProfiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.artistCard {
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.artistCard:hover {
+  transform: translateY(-10px);
+}
+
+.artistImage {
+  height: 200px;
+  overflow: hidden;
+}
+
+.artistImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.artistCard:hover .artistImage img {
+  transform: scale(1.1);
+}
+
+.artistCard h3 {
+  padding: 20px 20px 5px;
+  font-size: 1.2rem;
+}
+
+.artistSpecialty {
+  padding: 0 20px;
+  color: #e94560;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.artistBio {
+  padding: 0 20px;
+  margin-bottom: 20px;
+  color: #666;
+}
+
+.btnArtistProfile {
+  display: block;
+  margin: 0 20px 20px;
+  text-align: center;
+  background-color: #1a1a2e;
+  color: #fff;
+  padding: 12px 10px;
+  min-height: 44px;
+  border-radius: 5px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+}
+
+.btnArtistProfile:hover,
+.btnArtistProfile:active {
+  background-color: #2d2d44;
+}
+
+.viewAll {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.btnOutline {
+  padding: 12px 30px;
+  min-height: 44px;
+  border-radius: 30px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e94560;
+  color: #e94560;
+  text-decoration: none;
+}
+
+.btnOutline:hover,
+.btnOutline:active {
+  background-color: #e94560;
+  color: #fff;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .artistProfiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .featuredArtists {
+    padding: 60px 5%;
+  }
+
+  .sectionTitle {
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+  }
+
+  .artistProfiles {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  .artistProfiles {
+    grid-template-columns: 1fr;
+  }
+
+  .artistCard h3 {
+    font-size: 1.1rem;
+  }
+
+  .artistBio {
+    font-size: 0.9rem;
+  }
+}
