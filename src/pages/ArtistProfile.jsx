@@ -1,14 +1,15 @@
 import { useParams, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useWishlist } from '../contexts/WishlistContext';
+import { useArtists } from '../contexts/ArtistsContext';
 import ImageWithFallback from '../components/common/ImageWithFallback/ImageWithFallback';
 import { FALLBACK_IMAGES } from '../utils/imageHelpers';
-import artists from '../data/artists';
 import styles from './ArtistProfile.module.css';
 
 const ArtistProfile = () => {
   const { name } = useParams();
   const { wishlist, addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
+  const { artists } = useArtists();
   const [bidModalOpen, setBidModalOpen] = useState(false);
   const [selectedArtwork, setSelectedArtwork] = useState(null);
   const [notification, setNotification] = useState('');
@@ -20,7 +21,7 @@ const ArtistProfile = () => {
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
   
-  // Load artist data by matching name
+  // Load artist data by matching name from dynamic artists
   const baseArtist = artists.find(a => a.name.toLowerCase() === artistName.toLowerCase());
   
   // Initialize artist data state when component loads or artist changes

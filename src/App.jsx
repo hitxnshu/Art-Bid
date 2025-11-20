@@ -2,6 +2,8 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Outlet, useLocation } from 'react-router-dom';
 import { WishlistProvider } from './contexts/WishlistContext';
 import { NotificationProvider } from './contexts/NotificationContext';
+import { ArtistsProvider } from './contexts/ArtistsContext';
+import { AuctionsProvider } from './contexts/AuctionsContext';
 import Header from './components/common/Header';
 import Footer from './components/common/Footer';
 import ErrorBoundary from './components/common/ErrorBoundary/ErrorBoundary';
@@ -124,8 +126,10 @@ function App() {
   return (
     <ErrorBoundary>
       <NotificationProvider>
-        <WishlistProvider>
-          <Router>
+        <ArtistsProvider>
+          <AuctionsProvider>
+            <WishlistProvider>
+              <Router>
             <SEOHead />
             <div className="app">
             <Routes>
@@ -168,8 +172,10 @@ function App() {
             </Routes>
             <NotificationToast />
             </div>
-          </Router>
-        </WishlistProvider>
+              </Router>
+            </WishlistProvider>
+          </AuctionsProvider>
+        </ArtistsProvider>
       </NotificationProvider>
     </ErrorBoundary>
   );

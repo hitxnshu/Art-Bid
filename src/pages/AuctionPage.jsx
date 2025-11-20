@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import AuctionItem from '../components/auction/AuctionItem/AuctionItem';
-import { allAuctions } from '../data/auctions';
+import { useAuctions } from '../contexts/AuctionsContext';
 import styles from './AuctionPage.module.css';
 
 /**
@@ -8,10 +8,10 @@ import styles from './AuctionPage.module.css';
  * Displays all live auctions with filtering and bidding functionality
  */
 function AuctionPage() {
-  // Initialize state with auction data
-  // Each auction has its own bid amount and count that can be updated
+  const { auctions: contextAuctions, updateBid } = useAuctions();
+  // Initialize state with auction data from context
   const [auctions, setAuctions] = useState(
-    allAuctions.map(auction => ({
+    contextAuctions.map(auction => ({
       ...auction,
       currentBid: auction.currentBid,
       bidCount: auction.bidCount
@@ -19,20 +19,25 @@ function AuctionPage() {
   );
 
   // Handle placing a bid on an auction
-  // Memoized to prevent unnecessary re-renders of AuctionItem components
   const handlePlaceBid = useCallback((auctionId, newBidAmount) => {
+    const newBid = newBidAmount || (auctions.find(a => a.id === auctionId)?.currentBid + 50);
+    
+    // Update local state
     setAuctions(prevAuctions =>
       prevAuctions.map(auction =>
         auction.id === auctionId
           ? {
               ...auction,
-              currentBid: auction.currentBid + 50, // Increment by $50
-              bidCount: auction.bidCount + 1 // Increment bid count
+              currentBid: newBid,
+              bidCount: auction.bidCount + 1
             }
           : auction
       )
     );
-  }, []);
+    
+    // Update context
+    updateBid(auctionId, newBid);
+  }, [auctions, updateBid]);
 
   return (
     <div className={styles.auctionPage}>

@@ -1,11 +1,13 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { saveCredentials } from '../utils/authStorage';
+import { useArtists } from '../contexts/ArtistsContext';
 import SignupForm from '../components/auth/SignupForm/SignupForm';
 import SocialLogin from '../components/auth/SocialLogin/SocialLogin';
 import styles from './ArtistSignup.module.css';
 
 const ArtistSignup = () => {
   const navigate = useNavigate();
+  const { addArtist } = useArtists();
 
   const handleFormSubmit = async (formData) => {
     console.log('Artist Signup Form Submitted:', {
@@ -17,7 +19,7 @@ const ArtistSignup = () => {
       userType: 'artist',
       timestamp: new Date().toISOString()
     });
-    // Save credentials then redirect to Home
+    // Save credentials
     saveCredentials('artist', {
       name: formData.name,
       email: formData.email,
@@ -25,6 +27,14 @@ const ArtistSignup = () => {
       specialty: formData.specialty,
       createdAt: new Date().toISOString()
     });
+    
+    // Add artist to dynamic artists list
+    addArtist({ name: formData.name, email: formData.email });
+    
+    // Store artist info for login
+    localStorage.setItem('artistName', formData.name);
+    localStorage.setItem('artistEmail', formData.email);
+    
     navigate('/artist-login');
   };
 

@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import ArtistSearch from '../components/artists/ArtistSearch/ArtistSearch';
 import ArtistGrid from '../components/artists/ArtistGrid/ArtistGrid';
-import artists from '../data/artists';
+import { useArtists } from '../contexts/ArtistsContext';
 import styles from './ArtistPage.module.css';
 
 /**
@@ -10,6 +10,7 @@ import styles from './ArtistPage.module.css';
  * Combines hero section, search/filter functionality, and artist grid
  */
 function ArtistPage() {
+  const { artists } = useArtists();
   // State management for search and filters
   const [searchQuery, setSearchQuery] = useState('');
   const [countryFilter, setCountryFilter] = useState('');

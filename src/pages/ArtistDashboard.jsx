@@ -1,5 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useArtists } from '../contexts/ArtistsContext';
+import { useAuctions } from '../contexts/AuctionsContext';
 import styles from './ArtistDashboard.module.css';
 
 const ArtistDashboard = () => {
@@ -43,6 +45,9 @@ const ArtistDashboard = () => {
     navigate('/artist-login');
   };
 
+  const { addArtworkToArtist } = useArtists();
+  const { addAuction } = useAuctions();
+
   const handleUploadArtwork = (artworkData) => {
     const newArtwork = {
       id: Date.now(),
@@ -53,9 +58,20 @@ const ArtistDashboard = () => {
       status: 'active',
       views: 0,
       watchers: 0,
-      uploadDate: new Date().toLocaleDateString()
+      uploadDate: new Date().toLocaleDateString(),
+      year: new Date().getFullYear().toString(),
+      medium: 'Mixed Media',
+      dimensions: 'Various'
     };
+    
+    // Add to uploaded artworks state
     setUploadedArtworks(prev => [...prev, newArtwork]);
+    
+    // Add to artist's portfolio in context
+    addArtworkToArtist(currentArtist.name, newArtwork);
+    
+    // Add to auctions for public viewing
+    addAuction(artworkData, currentArtist.name);
   };
 
   return (
